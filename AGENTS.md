@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep the creator workspace on the index route and split input and listening controls into focused components, so the primary experience stays direct.
+- Use paired static audio assets for the sample comparison, preserving playback position when switching; sample audio must never be represented as a user's processed result.
+- Keep personal processing unavailable until an actual service is connected; file and link selection alone must not generate progress, downloads, or a success result.
+- Define visual roles centrally in the stylesheet and keep audio analysis client-side, so SSR stays safe and the waveform reflects playback.
