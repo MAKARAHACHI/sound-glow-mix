@@ -28,7 +28,7 @@ export function MixPlayer({ originalUrl, mixUrl }: { originalUrl: string; mixUrl
     let frame = 0;
     const styles = getComputedStyle(surface);
     const lime = styles.getPropertyValue('--primary').trim();
-    const pink = styles.getPropertyValue('--signal').trim();
+    const cyan = styles.getPropertyValue('--signal').trim();
     const grid = styles.getPropertyValue('--border').trim();
     const samples = new Uint8Array(256);
     const draw = () => {
@@ -53,11 +53,14 @@ export function MixPlayer({ originalUrl, mixUrl }: { originalUrl: string; mixUrl
         const idle = (Math.abs(Math.sin(i * 1.7) * Math.cos(i * 0.27)) * 0.7 + Math.abs(Math.sin(i * 0.11)) * 0.3);
         const amplitude = playing && analyser.current ? (samples[Math.floor(position * 180)] ?? 0) / 255 : idle;
         const height = Math.max(3, amplitude * envelope * h * 0.82);
-        ctx.fillStyle = position < 0.43 ? pink : lime;
+        ctx.fillStyle = position < 0.43 ? cyan : lime;
+        ctx.shadowColor = position < 0.43 ? cyan : lime;
+        ctx.shadowBlur = 5;
         ctx.globalAlpha = version === 'original' && position >= 0.43 ? 0.4 : 0.85;
         ctx.fillRect(i * 5, (h - height) / 2, 2, height);
       }
       ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
       frame = requestAnimationFrame(draw);
     };
     draw();
@@ -112,6 +115,7 @@ export function MixPlayer({ originalUrl, mixUrl }: { originalUrl: string; mixUrl
     <section className="demo-section" id="listen" aria-labelledby="demo-title">
       <div className="demo-heading"><span className="eyebrow"><span className="status-dot" />THE SOUND CHECK</span><span className="demo-badge">דוגמת שמע</span></div>
       <h2 id="demo-title">אל תאמינו למילים.<br /><span className="text-primary">תקשיבו להבדל.</span><ArrowDownLeft className="demo-arrow" /></h2>
+      <div className="player-shell">
       <div className="comparison-tabs" role="group" aria-label="גרסת השמע">
         <Button variant="ghost" aria-pressed={version === 'original'} onClick={() => void switchVersion('original')} className={version === 'original' ? 'comparison-tab original active' : 'comparison-tab original'}><span>לפני</span><span className="mono-label">RAW</span></Button>
         <Button variant="ghost" aria-pressed={version === 'mix'} onClick={() => void switchVersion('mix')} className={version === 'mix' ? 'comparison-tab processed active' : 'comparison-tab processed'}><span>אחרי</span><span className="mono-label">THE MIX ✦</span></Button>
@@ -124,6 +128,7 @@ export function MixPlayer({ originalUrl, mixUrl }: { originalUrl: string; mixUrl
         <input type="range" min={0} max={duration || 1} step={0.01} value={Math.min(time, duration || 1)} onChange={(event) => seek(Number(event.target.value))} aria-label="מיקום ההשמעה" className="seek-slider" />
         <span className="player-time text-muted-foreground">{formatTime(duration)}</span>
         <Button variant="ghost" size="icon" onClick={() => setMuted(!muted)} aria-label={muted ? 'ביטול השתקה' : 'השתקה'} title={muted ? 'ביטול השתקה' : 'השתקה'}>{muted ? <VolumeX /> : <Volume2 />}</Button>
+      </div>
       </div>
       <div className="demo-caption"><Headphones /><span>אותו קטע. אותה עוצמת האזנה. אופי אחר.</span></div>
       <p className="demo-disclosure">הדגמה בקול שנוצר ב־AI, עם רעש שנוסף ועיבוד לדוגמה. אינה תוצאה של הקובץ שלכם.</p>

@@ -5,8 +5,10 @@ export const PROCESSING_MODES = ['quick', 'color'] as const;
 export type ProcessingMode = (typeof PROCESSING_MODES)[number];
 
 const linkSchema = z.string().trim().min(1).max(2048).url().refine((value) => {
-  const url = new URL(value);
-  return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password;
+  try {
+    const url = new URL(value);
+    return ['https:', 'http:'].includes(url.protocol) && !url.username && !url.password;
+  } catch { return false; }
 });
 
 export function validateLink(value: string): string | null {
