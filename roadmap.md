@@ -4,3 +4,5 @@
 - [x] Add genuine sample A/B audio playback and reactive waveform.
 - [x] Add file/link selection, processing choices and honest unavailable-service state.
 - [x] Verify interactions, mobile layout, tests and save changes.
+- [x] Build a separate spacious experience for creators and business owners without replacing the current page.
+- [x] Verify the new page, audio comparison and mobile interactions.

@@ -14,4 +14,11 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it("keeps the new experience on its own page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/experience").at(-1)?.routeId).toBe("/experience");
+    expect(router.matchRoutes("/").at(-1)?.routeId).toBe("/");
+  });
 });
