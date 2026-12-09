@@ -6,3 +6,5 @@
 - [x] Verify interactions, mobile layout, tests and save changes.
 - [x] Build a separate spacious experience for creators and business owners without replacing the current page.
 - [x] Verify the new page, audio comparison and mobile interactions.
+- [ ] Reduce the experience page to immediate listening and upload actions.
+- [ ] Verify the simplified mobile flow, audio comparison and original page.

@@ -3,7 +3,7 @@ import { ArrowUpLeft, AudioLines, Check, FileAudio, Link2, Sparkles, Upload, X, 
 import { Button } from '@/components/ui/button';
 import { PROCESSING_AVAILABLE, validateFile, validateLink, type ProcessingMode } from '@/lib/mix-input';
 
-export function MixUploader() {
+export function MixUploader({ compact = false }: { compact?: boolean }) {
   const [source, setSource] = useState<'file' | 'link'>('file');
   const [mode, setMode] = useState<ProcessingMode>('quick');
   const [file, setFile] = useState<File | null>(null);

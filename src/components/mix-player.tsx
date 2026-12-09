@@ -5,7 +5,7 @@ import { formatTime } from '@/lib/mix-input';
 
 type Version = 'original' | 'mix';
 
-export function MixPlayer({ originalUrl, mixUrl }: { originalUrl: string; mixUrl: string }) {
+export function MixPlayer({ originalUrl, mixUrl, compact = false }: { originalUrl: string; mixUrl: string; compact?: boolean }) {
   const original = useRef<HTMLAudioElement>(null);
   const mix = useRef<HTMLAudioElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
